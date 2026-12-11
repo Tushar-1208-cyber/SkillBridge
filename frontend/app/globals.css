@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans antialiased overflow-x-hidden;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight text-text-primary;
+  }
+
+  h1 { font-size: 48px; }
+  h2 { font-size: 36px; }
+  h3 { font-size: 24px; }
+  h4 { font-size: 20px; }
+}
+
+@layer components {
+  /* Premium Glassmorphic Card Preset */
+  .glass-card {
+    @apply bg-surface/85 backdrop-blur-md border border-slate-100 shadow-premium rounded-2xl;
+  }
+
+  /* Custom Input Styling */
+  .input-field {
+    @apply border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all duration-200 bg-white placeholder-slate-400 text-text-primary text-sm;
+  }
+
+  /* Button Presets */
+  .btn-primary {
+    @apply bg-primary text-white rounded-xl px-6 py-3 font-semibold hover:bg-primary-dark active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 shadow-sm shadow-primary/20 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white rounded-xl px-6 py-3 font-semibold hover:bg-secondary-dark active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 shadow-sm shadow-secondary/20 disabled:opacity-50;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary bg-transparent rounded-xl px-6 py-3 font-semibold hover:bg-primary/5 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply text-text-secondary hover:bg-slate-100 rounded-xl px-4 py-2 font-medium transition-all duration-200 flex items-center justify-center gap-2;
+  }
+
+  /* Custom Badges */
+  .badge-teal {
+    @apply bg-accent/10 text-accent-dark rounded-full px-3 py-1 text-xs font-medium border border-accent/20;
+  }
+
+  .badge-purple {
+    @apply bg-secondary/10 text-secondary-dark rounded-full px-3 py-1 text-xs font-medium border border-secondary/20;
+  }
+
+  .badge-amber {
+    @apply bg-warning/10 text-warning text-xs font-medium rounded-full px-3 py-1 border border-warning/20;
+  }
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
+
+/* Floating animation delays */
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
