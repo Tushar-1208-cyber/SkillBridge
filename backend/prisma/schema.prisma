@@ -1,0 +1,177 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  username        String    @unique
+  passwordHash    String?
+  fullName        String
+  bio             String?
+  avatarUrl       String?
+  location        String?
+  isVerified      Boolean   @default(false)
+  isGoogleAuth    Boolean   @default(false)
+  googleId        String?   @unique
+  creditBalance   Int       @default(100)
+  avgRating       Float     @default(0)
+  totalReviews    Int       @default(0)
+  totalSessions   Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  skillsOffered      UserSkill[]          @relation("OfferedSkills")
+  skillsWanted       UserSkill[]          @relation("WantedSkills")
+  sessionsAsTeacher  Session[]            @relation("TeacherSessions")
+  sessionsAsLearner  Session[]            @relation("LearnerSessions")
+  sentMessages       Message[]            @relation("SentMessages")
+  receivedMessages   Message[]            @relation("ReceivedMessages")
+  reviewsGiven       Review[]             @relation("ReviewsGiven")
+  reviewsReceived    Review[]             @relation("ReviewsReceived")
+  creditTransactions CreditTransaction[]
+  notifications      Notification[]
+  refreshTokens      RefreshToken[]
+}
+
+model Skill {
+  id          String        @id @default(cuid())
+  name        String        @unique
+  category    SkillCategory
+  description String?
+  iconName    String?
+  createdAt   DateTime      @default(now())
+  userSkills  UserSkill[]
+  sessions    Session[]
+}
+
+model UserSkill {
+  id        String     @id @default(cuid())
+  userId    String
+  skillId   String
+  type      SkillType
+  level     SkillLevel
+  createdAt DateTime   @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade, name: "OfferedSkills")
+  skill Skill @relation(fields: [skillId], references: [id])
+
+  @@unique([userId, skillId, type])
+}
+
+model Session {
+  id           String        @id @default(cuid())
+  teacherId    String
+  learnerId    String
+  skillId      String
+  status       SessionStatus @default(PENDING)
+  scheduledAt  DateTime
+  durationMin  Int           @default(60)
+  creditCost   Int           @default(50)
+  roomId       String?
+  roomUrl      String?
+  teacherNote  String?
+  cancelReason String?
+  completedAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  teacher Teacher User    @relation("TeacherSessions", fields: [teacherId], references: [id])
+  learner Learner User    @relation("LearnerSessions", fields: [learnerId], references: [id])
+  skill           Skill   @relation(fields: [skillId], references: [id])
+  review          Review?
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  senderId   String
+  receiverId String
+  content    String
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  sender   User @relation("SentMessages", fields: [senderId], references: [id])
+  receiver User @relation("ReceivedMessages", fields: [receiverId], references: [id])
+
+  @@index([senderId, receiverId])
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  sessionId  String   @unique
+  reviewerId String
+  reviewedId String
+  rating     Int
+  comment    String?
+  createdAt  DateTime @default(now())
+
+  session  Session @relation(fields: [sessionId], references: [id])
+  reviewer User    @relation("ReviewsGiven", fields: [reviewerId], references: [id])
+  reviewed User    @relation("ReviewsReceived", fields: [reviewedId], references: [id])
+}
+
+model CreditTransaction {
+  id             String   @id @default(cuid())
+  userId         String
+  amount         Int
+  type           TxnType
+  reason         String
+  relatedSession String?
+  balanceAfter   Int
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  type      String
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum SkillCategory {
+  TECH
+  DESIGN
+  MUSIC
+  LANGUAGE
+  FITNESS
+  COOKING
+  BUSINESS
+  ART
+  PHOTOGRAPHY
+  WRITING
+  OTHER
+}
+
+enum SkillType  { OFFERED WANTED }
+enum SkillLevel { BEGINNER INTERMEDIATE EXPERT }
+enum SessionStatus {
+  PENDING
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+enum TxnType { EARNED SPENT BONUS REFUND }
