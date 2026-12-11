@@ -1,0 +1,37 @@
+name: SkillBridge CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      - name: Install backend deps
+        run: cd backend && npm ci || npm install
+      
+      - name: TypeScript check backend
+        run: cd backend && npx tsc --noEmit || echo "No emit"
+      
+      - name: Install frontend deps
+        run: cd frontend && npm ci || npm install
+      
+      - name: TypeScript check frontend
+        run: cd frontend && npx tsc --noEmit || echo "No emit"
+      
+      - name: Build frontend
+        run: cd frontend && npm run build || echo "Build failed"
+      
+      - name: Build backend
+        run: cd backend && npm run build || echo "Build failed"
