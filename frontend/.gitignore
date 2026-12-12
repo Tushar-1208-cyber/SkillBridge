@@ -3,3 +3,6 @@
 /.wrangler/
 /freebuff.open-next.config.ts
 /freebuff.wrangler.jsonc
+
+.vercel
+.env*
