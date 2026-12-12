@@ -1,0 +1,7 @@
+freebuff-sites-build
+.open-next
+.wrangler
+node_modules
+.next
+.env
+.env.*
