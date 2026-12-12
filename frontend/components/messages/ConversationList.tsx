@@ -71,7 +71,8 @@ export const ConversationList: React.FC<ConversationListProps> = ({
                 )}
               </div>
             </div>
-          ))}
+          );
+        })}
 
         {filtered.length === 0 && (
           <div className="text-center py-10 text-xs text-text-muted italic">

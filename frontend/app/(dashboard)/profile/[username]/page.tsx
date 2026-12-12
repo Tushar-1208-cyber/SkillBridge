@@ -45,7 +45,7 @@ export default function ProfilePage() {
 
       // Check ownership
       const isOwn = currentUser && currentUser.username.toLowerCase() === userObj.username.toLowerCase();
-      setIsOwnProfile(isOwn);
+      setIsOwnProfile(!!isOwn);
 
       // Prepopulate edit forms
       setFullName(userObj.fullName);

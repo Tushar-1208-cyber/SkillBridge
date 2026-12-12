@@ -1,5 +1,4 @@
 import React from 'react';
-import logger from '../../lib/utils';
 
 export const GoogleOAuthButton: React.FC = () => {
   const handleGoogleLogin = () => {

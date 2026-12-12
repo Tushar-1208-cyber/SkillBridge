@@ -56,7 +56,8 @@ export const RecentMessages: React.FC<RecentMessagesProps> = ({ conversations })
                 )}
               </div>
             </Link>
-          ))}
+          );
+        })}
 
         {conversations.length === 0 && (
           <div className="w-full text-center text-xs text-text-muted italic glass-card border border-dashed p-8 flex flex-col gap-2">

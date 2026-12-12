@@ -10,6 +10,14 @@ import { useStore } from '../../../store/useStore';
 import { initSocket } from '../../../lib/socket';
 
 export default function LoginPage() {
+  return (
+    <React.Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
+      <LoginContent />
+    </React.Suspense>
+  );
+}
+
+function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isAuthenticated, setAuth } = useStore();

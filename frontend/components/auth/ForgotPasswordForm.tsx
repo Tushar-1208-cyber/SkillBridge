@@ -199,7 +199,9 @@ export const ForgotPasswordForm: React.FC = () => {
                 key={idx}
                 type="text"
                 maxLength={1}
-                ref={(el) => (otpRefs.current[idx] = el as HTMLInputElement)}
+                ref={(el) => {
+                  otpRefs.current[idx] = el as HTMLInputElement;
+                }}
                 value={digit}
                 onChange={(e) => handleOtpChange(e.target.value, idx)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}

@@ -89,7 +89,7 @@ export default function MatchesPage() {
   };
 
   const handleOpenBooking = (teacherUser: any, theyTeach: string[]) => {
-    if (user?.creditBalance < 50) {
+    if ((user?.creditBalance ?? 0) < 50) {
       toast.error('You need at least 50 credits to book a session. Try teaching a session to earn credits!');
       return;
     }
