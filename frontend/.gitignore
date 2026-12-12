@@ -1,0 +1,5 @@
+/freebuff-sites-build/
+/.open-next/
+/.wrangler/
+/freebuff.open-next.config.ts
+/freebuff.wrangler.jsonc
