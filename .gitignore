@@ -39,3 +39,6 @@ Thumbs.db
 
 # Freebuff Desktop workspace files
 .freebuff/
+
+# Freebuff Sites generated build files
+freebuff-sites-build/
